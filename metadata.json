@@ -1,0 +1,6 @@
+{
+  "name": "JamiiSpace",
+  "description": "JamiiSpace is a premium modern social platform inspired by Threads, built with ultra-clean animations, real-time AI companions, and local persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

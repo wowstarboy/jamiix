@@ -1,0 +1,136 @@
+import React, { useState } from "react";
+import { motion } from "motion/react";
+import * as Icons from "lucide-react";
+
+interface ResetPasswordProps {
+  isSystemDark: boolean;
+  onSuccess: (password: string) => void;
+}
+
+export default function ResetPasswordPage({ isSystemDark, onSuccess }: ResetPasswordProps) {
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [errorError, setErrorError] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!password) {
+      setErrorError("Please enter your new password.");
+      return;
+    }
+    if (password.length < 6) {
+      setErrorError("Password must be at least 6 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setErrorError("Passwords do not match.");
+      return;
+    }
+    setErrorError("");
+    onSuccess(password);
+  };
+
+  return (
+    <div 
+      id="reset-password-container" 
+      className={`min-h-screen w-full flex items-start justify-center p-6 pt-16 sm:pt-24 antialiased font-sans relative transition-colors duration-300 ${
+        isSystemDark ? "bg-[#000000] text-white" : "bg-white text-zinc-950"
+      }`}
+    >
+      {/* Main Container Card */}
+      <div className="w-full max-w-sm flex flex-col items-center">
+        
+        {/* Top Center Spinning logo */}
+        <motion.div 
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5, type: "spring" }}
+          className={`w-[76px] h-[76px] flex items-center justify-center transition-colors duration-300 ${
+            isSystemDark ? "text-white" : "text-black"
+          }`}
+        >
+          <motion.div
+            animate={{ rotate: [0, 360, 360] }}
+            transition={{
+              duration: 5,
+              ease: "linear",
+              times: [0, 0.4, 1],
+              repeat: Infinity
+            }}
+            className="flex items-center justify-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" id="Bold" viewBox="0 0 24 24" className="w-[42px] h-[42px] fill-current">
+              <path d="M20.463,7.713l-9.1-6.677A5.317,5.317,0,0,0,2.9,5.323V18.677a5.311,5.311,0,0,0,8.46,4.287l9.105-6.677a5.315,5.315,0,0,0,0-8.574Zm-1.774,6.155-9.1,6.677A2.317,2.317,0,0,1,5.9,18.677V5.323a2.276,2.276,0,0,1,1.27-2.066A2.328,2.328,0,0,1,8.223,3a2.3,2.3,0,0,1,1.362.455l9.1,6.677a2.316,2.316,0,0,1,0,3.736Z"/>
+            </svg>
+          </motion.div>
+        </motion.div>
+
+        {/* Content Section (Gap is about 10px / mt-[10px]) */}
+        <div className="w-full mt-2.5 text-center space-y-4">
+          <div className="text-center">
+            <h2 className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-colors duration-300 ${
+              isSystemDark ? "text-white" : "text-black"
+            }`}>
+              Reset your password
+            </h2>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-4 text-left">
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <input
+                  type="password"
+                  placeholder="Enter new password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  id="reset-password-input"
+                  className={`w-full px-4 py-3 bg-transparent border border-transparent rounded-xl text-sm font-sans placeholder-zinc-500 transition-all duration-200 outline-none ring-0 ${
+                    isSystemDark 
+                      ? "bg-zinc-950 text-white focus:border-white" 
+                      : "bg-zinc-50 text-black focus:border-black"
+                  }`}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <input
+                  type="password"
+                  placeholder="Confirm new password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  id="reset-confirm-input"
+                  className={`w-full px-4 py-3 bg-transparent border border-transparent rounded-xl text-sm font-sans placeholder-zinc-500 transition-all duration-200 outline-none ring-0 ${
+                    isSystemDark 
+                      ? "bg-zinc-950 text-white focus:border-white" 
+                      : "bg-zinc-50 text-black focus:border-black"
+                  }`}
+                />
+              </div>
+
+              {errorError && (
+                <p className="text-red-500 text-[11px] font-medium font-sans px-1 animate-pulse">
+                  {errorError}
+                </p>
+              )}
+            </div>
+
+            {/* Reset Password Button */}
+            <button
+              type="submit"
+              id="reset-submit-btn"
+              className={`w-full h-10 font-bold font-sans rounded-full text-xs sm:text-xs flex items-center justify-center transition-all cursor-pointer shadow-md active:scale-[0.98] ${
+                isSystemDark 
+                  ? "bg-white text-black hover:bg-zinc-100" 
+                  : "bg-black text-white hover:bg-zinc-900"
+              }`}
+            >
+              <span>Reset Password</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  );
+}
